@@ -93,11 +93,11 @@
       }
     }
   },
-  "source": "https://github.com/oh2th/com.go-e.charger",
+  "source": "https://github.com/oh2th-homey/com.go-e.charger",
   "bugs": {
-    "url": "https://github.com/oh2th/com.go-e.charger/issues"
+    "url": "https://github.com/oh2th-homey/com.go-e.charger/issues"
   },
   "homeyCommunityTopicId": 74195,
-  "support": "https://github.com/oh2th/com.go-e.charger/discussions/categories/general",
+  "support": "https://github.com/oh2th-homey/com.go-e.charger/discussions/categories/general",
   "homepage": "https://oh2th.fi/tapio/homey/"
 }
