@@ -1,6 +1,6 @@
 {
   "id": "com.go-e.charger",
-  "version": "2.11.3",
+  "version": "2.11.4",
   "compatibility": ">=13.1.2",
   "sdk": 3,
   "platforms": [
