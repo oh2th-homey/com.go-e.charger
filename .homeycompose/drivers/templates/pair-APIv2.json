@@ -1,5 +1,4 @@
 {
-  "discovery": "mdns_http_go-e",
   "pair": [
     {
       "id": "list_devices",

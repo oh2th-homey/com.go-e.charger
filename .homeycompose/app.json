@@ -1,7 +1,7 @@
 {
   "id": "com.go-e.charger",
   "version": "2.11.2",
-  "compatibility": ">=12.2.0",
+  "compatibility": ">=13.1.2",
   "sdk": 3,
   "platforms": [
     "local"

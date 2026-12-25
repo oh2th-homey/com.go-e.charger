@@ -5,5 +5,6 @@
     "de": "PRO",
     "fr": "PRO"
   },
+  "discovery": "mdns_http_go-e_pro",
   "$extends": ["device", "go-e-APIv2-fixed-cable", "pair-APIv2", "settings"]
 }

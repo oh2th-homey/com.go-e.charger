@@ -1,0 +1,42 @@
+{
+  "type": "mdns-sd",
+  "mdns-sd": {
+    "name": "http",
+    "protocol": "tcp"
+  },
+  "id": "{{txt.serial}}",
+  "conditions": [
+    [
+      {
+        "field": "txt.manufacturer",
+        "match": {
+          "type": "string",
+          "value": "go-e"
+        }
+      },
+      {
+        "field": "txt.devicetype",
+        "match": {
+          "type": "string",
+          "value": "go-eCharger_V4"
+        }
+      }
+    ],
+    [
+      {
+        "field": "txt.manufacturer",
+        "match": {
+          "type": "string",
+          "value": "go-e"
+        }
+      },
+      {
+        "field": "txt.devicetype",
+        "match": {
+          "type": "string",
+          "value": "go-eCharger_V5"
+        }
+      }
+    ]
+  ]
+}
