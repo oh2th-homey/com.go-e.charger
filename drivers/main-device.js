@@ -333,6 +333,14 @@ class mainDevice extends Device {
     if (this.hasCapability(key)) {
       const oldVal = await this.getCapabilityValue(key);
 
+      // The transaction is compared to the last one the charger reported: Homey has already stored a value set on the device.
+      let transactionChanged = false;
+      if (key === 'transaction') {
+        const oldTransaction = this.lastTransaction === undefined ? oldVal : this.lastTransaction;
+        transactionChanged = oldTransaction !== value;
+        this.lastTransaction = value;
+      }
+
       if (oldVal !== value) {
         this.log(`[Device] ${this.api.driver} ${this.getName()} - setValue - oldValue => ${key} => `, oldVal, value);
       }
@@ -380,7 +388,7 @@ class mainDevice extends Device {
       }
 
       // Transaction capability with card name lookup
-      if (key === 'transaction' && oldVal !== value && !firstRun) {
+      if (transactionChanged && !firstRun) {
         const newKey = key.replace(/\./g, '_');
         const { triggers } = this.homey.manifest.flow;
         const triggerExists = triggers.find((trigger) => trigger.id === `${newKey}_changed`);
