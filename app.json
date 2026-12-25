@@ -1,8 +1,8 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "com.go-e.charger",
-  "version": "2.11.2",
-  "compatibility": ">=12.2.0",
+  "version": "2.11.3",
+  "compatibility": ">=13.1.2",
   "sdk": 3,
   "platforms": [
     "local"
@@ -1304,7 +1304,6 @@
           "uiComponent": null
         }
       },
-      "discovery": "mdns_http_go-e",
       "pair": [
         {
           "id": "list_devices",
@@ -1384,6 +1383,7 @@
         "de": "CORE",
         "fr": "CORE"
       },
+      "discovery": "mdns_http_go-e_core",
       "id": "go-eCharger_CORE"
     },
     {
@@ -1824,7 +1824,6 @@
           "uiComponent": null
         }
       },
-      "discovery": "mdns_http_go-e",
       "pair": [
         {
           "id": "list_devices",
@@ -1904,6 +1903,7 @@
         "de": "PRO",
         "fr": "PRO"
       },
+      "discovery": "mdns_http_go-e_pro",
       "id": "go-eCharger_PRO"
     },
     {
@@ -2629,7 +2629,6 @@
           "uiComponent": null
         }
       },
-      "discovery": "mdns_http_go-e",
       "pair": [
         {
           "id": "list_devices",
@@ -2709,6 +2708,7 @@
         "de": "Home 3. Gen",
         "fr": "Home 3ème gen"
       },
+      "discovery": "mdns_http_go-e_v3",
       "id": "go-eCharger_V3"
     },
     {
@@ -3150,7 +3150,6 @@
           "uiComponent": null
         }
       },
-      "discovery": "mdns_http_go-e",
       "pair": [
         {
           "id": "list_devices",
@@ -3230,6 +3229,7 @@
         "de": "Gemini",
         "fr": "Gemini"
       },
+      "discovery": "mdns_http_go-e_v4",
       "id": "go-eCharger_V4"
     }
   ],
@@ -3704,7 +3704,7 @@
     }
   },
   "discovery": {
-    "mdns_http_go-e": {
+    "mdns_http_go-e_core": {
       "type": "mdns-sd",
       "mdns-sd": {
         "name": "http",
@@ -3718,6 +3718,137 @@
             "match": {
               "type": "string",
               "value": "go-e"
+            }
+          },
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "go-eCharger_Pro"
+            }
+          }
+        ],
+        [
+          {
+            "field": "txt.manufacturer",
+            "match": {
+              "type": "string",
+              "value": "go-e"
+            }
+          },
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "go-eCharger_Phoenix"
+            }
+          },
+          {
+            "field": "txt.devicesubtype",
+            "match": {
+              "type": "regex",
+              "value": "^core"
+            }
+          }
+        ]
+      ]
+    },
+    "mdns_http_go-e_pro": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.serial}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.manufacturer",
+            "match": {
+              "type": "string",
+              "value": "go-e"
+            }
+          },
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "go-eCharger_Phoenix"
+            }
+          },
+          {
+            "field": "txt.devicesubtype",
+            "match": {
+              "type": "regex",
+              "value": "^pro"
+            }
+          }
+        ]
+      ]
+    },
+    "mdns_http_go-e_v3": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.serial}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.manufacturer",
+            "match": {
+              "type": "string",
+              "value": "go-e"
+            }
+          },
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "go-eCharger"
+            }
+          }
+        ]
+      ]
+    },
+    "mdns_http_go-e_v4": {
+      "type": "mdns-sd",
+      "mdns-sd": {
+        "name": "http",
+        "protocol": "tcp"
+      },
+      "id": "{{txt.serial}}",
+      "conditions": [
+        [
+          {
+            "field": "txt.manufacturer",
+            "match": {
+              "type": "string",
+              "value": "go-e"
+            }
+          },
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "go-eCharger_V4"
+            }
+          }
+        ],
+        [
+          {
+            "field": "txt.manufacturer",
+            "match": {
+              "type": "string",
+              "value": "go-e"
+            }
+          },
+          {
+            "field": "txt.devicetype",
+            "match": {
+              "type": "string",
+              "value": "go-eCharger_V5"
             }
           }
         ]

@@ -136,5 +136,8 @@
   },
   "2.11.2": {
     "en": "FIX: The flow card \"Set transaction\" now uses the selected RFID card instead of always starting an anonymous transaction."
+  },
+  "2.11.3": {
+    "en": "FIX: Pairing lists only chargers of the selected model, and the flow card \"Transaction changed\" also runs when the RFID card is selected on the charger. Requires Homey 13.1.2 or later."
   }
 }
