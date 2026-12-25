@@ -3805,8 +3805,8 @@
           {
             "field": "txt.devicetype",
             "match": {
-              "type": "string",
-              "value": "go-eCharger"
+              "type": "regex",
+              "value": "^go-eCharger$"
             }
           }
         ]
