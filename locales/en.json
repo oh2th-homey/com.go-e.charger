@@ -9,9 +9,9 @@
     "serial": "Device Serial:",
     "driver": "Device Driver:",
     "test": "Test Connection",
-    "testing": "Connection test succesfull, you can now connect the device.",
+    "testing": "Connection test successful, you can now connect the device.",
     "connect": "Connect",
-    "success": "go-e Charger added succesfully."
+    "success": "go-e Charger added successfully."
   },
   "device": {
     "set_current_limit": {
